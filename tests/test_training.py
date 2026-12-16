@@ -8,7 +8,7 @@ def test_create_trainer_returns_trainer_like_object(monkeypatch):
 
     monkeypatch.setitem(__import__("sys").modules, "transformers", type("T", (), {
         "Trainer": FakeTrainer,
-        "TrainingArguments": lambda **kwargs: kwargs,
+        "TrainingArguments": staticmethod(lambda **kwargs: kwargs),
     })())
 
     trainer = create_trainer("model", "tokenizer", ["example"], {
